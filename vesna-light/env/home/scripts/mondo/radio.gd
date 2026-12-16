@@ -36,8 +36,8 @@ func manage(intention: Dictionary) -> void:
 			spegni_fisicamente()
 
 func spegni_fisicamente() -> void:
-	# Cercho il nodo dello script della radio (radio_sensor)
-	# Nlla scena il nodo si deve chiamare esattamente RadioSensor
+	# Cerco il nodo dello script della radio (radio_sensor)
+	# Nella scena il nodo si deve chiamare esattamente RadioSensor
 	var radio_node = get_tree().get_root().find_child("RadioSensor", true, false)
 	
 	if radio_node:

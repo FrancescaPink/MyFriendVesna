@@ -24,11 +24,9 @@
 
 // ---- Apertura della trattativa ----------------------------------------
 //  Il tag [TRATTATIVA] in testa alla prima battuta segnala a Godot che da
-//  qui in poi la negoziazione e' automatica: il giocatore passa dal riquadro
-//  a riga singola a un log scorrevole (richiesta del prof. in sede di
-//  controllo: prima le battute si sovrascrivevano ed erano impossibili da
-//  rileggere). E' solo un marcatore testuale per l'interfaccia, come i
-//  [TOPIC:...] gia' usati altrove: non tocca il protocollo.
+//  qui in poi la negoziazione è automatica: il giocatore passa dal riquadro
+//  a riga singola a un log scorrevole. È solo un marcatore testuale per l'interfaccia, 
+//  come i [TOPIC:...] gia' usati altrove: non tocca il protocollo.
 +!apri_trattativa
     :   registrato( procuratore ) & registrato( difesa )
     <-  -+fase( trattativa );
@@ -42,8 +40,8 @@
 
 // ---- Gestione dei turni -----------------------------------------------
 //  Il tempo costa (Rubinstein): ogni round consumato avvicina la scadenza, e
-//  alla scadenza NON c'e' accordo ma verdetto. E' la pressione che nel paper
-//  di Rubinstein e' resa dal fattore di sconto.
+//  alla scadenza NON c'è accordo ma verdetto. È la pressione che nel paper
+//  di Rubinstein è resa dal fattore di sconto.
 +!turno( A )
     :   round( T ) & t_max( TM ) & T <= TM
     <-  .send( A, achieve, tua_mossa( T ) ).
@@ -54,7 +52,7 @@
 
 // ---- Ricezione di una mossa -------------------------------------------
 //  La credenza che ha scatenato l'evento viene RIMOSSA subito: in Jason
-//  aggiungere una credenza gia' presente non genera un nuovo evento, quindi
+//  aggiungere una credenza già presente non genera un nuovo evento, quindi
 //  senza questa rimozione una seconda proposta identica alla precedente (cosa
 //  normalissima quando un agente Boulware tiene la posizione) verrebbe
 //  ignorata e la trattativa si bloccherebbe.
@@ -89,7 +87,7 @@
 
 // ---- Inoltro all'altra parte ------------------------------------------
 //  L'arbitro passa all'avversario l'offerta e, separatamente, l'eventuale
-//  argomento: e' l'argomento a spostare il valore di riserva di chi lo riceve
+//  argomento: è l'argomento a spostare il valore di riserva di chi lo riceve
 //  (vedi gnp_partecipante.asl).
 +!inoltra( procuratore, X, Mot ) <- !manda( difesa, X, Mot ).
 +!inoltra( difesa,      X, Mot ) <- !manda( procuratore, X, Mot ).
@@ -99,7 +97,7 @@
         .send( A, tell, offerta_ric( X ) ).
 
 // ---- Alternanza dei turni ---------------------------------------------
-//  Dopo l'accusa tocca alla difesa; dopo la difesa il round e' completo e si
+//  Dopo l'accusa tocca alla difesa; dopo la difesa il round è completo e si
 //  riparte dall'accusa. Sono le offerte alternate di Rubinstein.
 +!passa_turno( procuratore )
     <-  !turno( difesa ).
@@ -141,7 +139,7 @@
         +esito_finale( verdetto, 10 ).
 
 // ---- Annuncio delle proposte ------------------------------------------
-//  Due parti: la posizione (chi propone e dove si e' spostato) e l'eventuale
+//  Due parti: la posizione (chi propone e dove si è spostato) e l'eventuale
 //  argomento a sostegno. L'argomento si annuncia con la sua FRASE, non con
 //  l'identificativo tecnico: in aula suonerebbe come un codice di database, e
 //  per giunta farebbe cadere vesna.via.speak, che accetta solo stringhe.
@@ -185,7 +183,7 @@
 //  quello dell'accusa.
 //
 //  Sulle frasi si vedeva solo un fastidio (le posizioni immobili venivano
-//  riannunciate per intero), ma su ultima_offerta il danno era serio: e' la
+//  riannunciate per intero), ma su ultima_offerta il danno era serio: è la
 //  credenza che check_proposta usa per verificare la concessione monotona.
 //  Cancellata a ogni turno, la guardia trovava sempre "nessuna offerta
 //  precedente" e approvava qualunque proposta: la validazione dell'arbitro,

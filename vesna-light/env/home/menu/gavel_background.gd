@@ -1,13 +1,10 @@
 extends Control
 
-# ============================================================
 #  Sfondo animato del menu: il martelletto del giudice che batte.
-#
 #  Tutto è disegnato con forme vettoriali (_draw), non con immagini:
 #  non essendoci pixel da ingrandire, non può esserci sfarfallio/tremolio.
 #  Viene renderizzato dentro un SubViewport a doppia risoluzione e ridotto
 #  a schermo, così anche i bordi in rotazione restano lisci (supersampling).
-# ============================================================
 
 signal impact   # emesso nell'istante esatto del colpo (per il suono)
 

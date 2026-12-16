@@ -63,10 +63,10 @@
 	"testo_bottone": "Come fa a sapere cosa c'era nei report?"
   },
   "uscita_casa": {
-    "testo_bottone": "Sì, voglio andare in città"
+	"testo_bottone": "Sì, voglio andare in città"
   },
   "entra_tribunale": {
-    "testo_bottone": "Sì, voglio entrare nel tribunale"
+	"testo_bottone": "Sì, voglio entrare nel tribunale"
   },
   "deposita_prove": {
 	"testo_bottone": "Deposito le prove raccolte"

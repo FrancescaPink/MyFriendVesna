@@ -48,10 +48,6 @@ mas vesna {
         join:       wp
     }
 
-    // ---- ATTO 3: gli agenti dell'aula ----
-    // giudice = Auction Host (arbitro) e procuratore/difesa = Auction
-    // Participant, secondo i ruoli del GNP di Muscar et al. 2012.
-    // Vedi docs/diario_sviluppo.md §35.
     agent giudice:giudice.asl {
         beliefs:    address( localhost )
                     port( 9086 )

@@ -3,25 +3,24 @@
 
 // ============================================================
 //  ATTO 2 - LA CITTA': Finn, ex collega di Bob, ora contractor esterno.
-//  E' lui il vero colpevole: ha usato la chiave di riserva (che Bob gli
+//  È lui il vero colpevole: ha usato la chiave di riserva (che Bob gli
 //  aveva dato per innaffiare le piante durante il trasloco, vedi bob.asl,
 //  soglia fiducia >= 3) e le credenziali di Bob per coprire le proprie
 //  tracce, spinto dai debiti di cui parla Chloe (vedi chloe.asl, prova
-//  "movente_finn"). Vedi docs/story.md, Atto 2.
+//  "movente_finn").
 //
-//  A differenza di Chloe/Sullivan, qui la conversazione e' una sequenza a
+//  A differenza di Chloe/Sullivan, qui la conversazione è una sequenza a
 //  tre passi (guardie incatenate sullo stesso modello di
 //  scatoloni_completati in bob.asl e presentato/testimonianza_data in
 //  sullivan.asl): chiedere della chiave, poi delle piante, poi mettere
 //  insieme i pezzi. Solo l'ultimo passo sblocca la prova. Volutamente
-//  autosufficiente (non dipende dalle prove gia' raccolte altrove, vedi
-//  nota in chloe.asl) cosi' funziona a prescindere dall'ordine in cui il
-//  giocatore visita gli NPC di citta'.
+//  autosufficiente (non dipende dalle prove già raccolte altrove) così 
+//  funziona a prescindere dall'ordine in cui il giocatore visita gli NPC di città.
 //
 //  Finn cammina avanti e indietro sulla carreggiata, piano, per rendere
-//  visibile il suo nervosismo prima ancora di parlarci. Il giocatore puo'
+//  visibile il suo nervosismo prima ancora di parlarci. Il giocatore può
 //  dirgli di spostarsi in un posto sicuro: allora sale sul marciapiede e si
-//  ferma li' (vedi topic "zona_sicura" e i marker finn_* in city_map.asl).
+//  ferma lì (topic "zona_sicura" e i marker finn_* in city_map.asl).
 // ============================================================
 
 +!start
@@ -42,10 +41,10 @@
 //    subito all'avvio dell'agente, quando la connessione con Godot potrebbe
 //    non essere ancora aperta. In quel caso il comando andrebbe perso e
 //    l'attesa non finirebbe mai, lasciando Finn immobile per tutta la
-//    partita (stessa trappola gia' vista con sensor_presenza.gd). Cosi'
+//    partita (stessa trappola già vista con sensor_presenza.gd). Così
 //    invece il passo si limita a un tentativo ogni 2.5 s: se il primo va a
 //    vuoto, il giro dopo riprova da solo. Per un dondolio nervoso non serve
-//    sapere con precisione quando e' arrivato.
+//    sapere con precisione quando è arrivato.
 +!passeggia
     :   not in_salvo
     <-  vesna.walk( finn_passo_a, _ );
@@ -55,14 +54,13 @@
         !!passeggia.
 
 // Quando il giocatore lo convince, il giro successivo finisce sul marciapiede
-// e la ricorsione si ferma. Due dettagli:
-//
-// - lo spostamento lo faccio QUI e non nel piano del dialogo, cosi' non ci
+// e la ricorsione si ferma.
+// - lo spostamento va fatto qui e non nel piano del dialogo, così non ci
 //   sono mai due movimenti attivi insieme sullo stesso agente (si
 //   contenderebbero il NavigationAgent3D);
-// - questo e' un vero !go_to, non un vesna.walk come nel dondolio: e' una
+// - questo è un vero !go_to, non un vesna.walk come nel dondolio: è una
 //   decisione presa (spostarsi in un posto preciso), a connessione ormai
-//   aperta da un pezzo, ed e' giusto che passi dal ragionamento RCC.
+//   aperta da un pezzo, ed è giusto che passi dal ragionamento RCC.
 +!passeggia
     :   in_salvo
     <-  !go_to( finn_sicuro ).
@@ -71,7 +69,7 @@
     <-  +presentato;
         vesna.via.speak("Non ho molto tempo, ho dei lavori da finire. L'avvocato di Bob, giusto? Cosa vuole sapere?[TOPIC:chiave_bob][TOPIC:zona_sicura]").
 
-// Spostarsi dal mezzo della strada. Non sblocca prove ne' cambia il percorso
+// Spostarsi dal mezzo della strada. Non sblocca prove nè cambia il percorso
 // dell'interrogatorio: serve a caratterizzarlo (accetta, ma senza ammettere
 // di essere agitato) e a toglierlo dalla carreggiata.
 +user_message(zona_sicura, _) : not in_salvo
@@ -81,25 +79,11 @@
 +user_message(zona_sicura, _) : in_salvo
     <-  vesna.via.speak("Sono gia' qui sul marciapiede, tranquillo.").
 
-// Finche' e' ancora in mezzo alla strada il bottone per farlo spostare resta
+// Finchè è ancora in mezzo alla strada il bottone per farlo spostare resta
 // disponibile a ogni riapertura del dialogo (stesso schema di casa_nuova in
 // bob.asl e auto_sospetta in sullivan.asl); una volta al sicuro sparisce.
-//
-// FIX (segnalato dall'utente con un caso riprodotto dal vivo): prima "comeva"
-// ritaggava SEMPRE e SOLO [TOPIC:chiave_bob], mai piante/contraddizione_finn.
-// Sequenza chiave-bob -> chiudi il dialogo PRIMA di chiedere delle piante ->
-// riapri: il bottone delle piante (creato solo dalla risposta di chiave_bob)
-// era sparito per sempre (topic_pendenti si svuota alla chiusura, vedi
-// menu_dialog.gd), e nulla lo rimetteva. Risultato: "piante" diventava
-// irraggiungibile, quindi anche "contraddizione_finn" e "prova_fisica" con
-// esso - un vicolo cieco silenzioso, l'unico rimasto nell'intera catena di
-// Finn dopo i fix della §26/§27 (che avevano risolto lo stesso problema per
-// "contraddizione_finn" stesso, ma non per i due passi precedenti).
-//
-// Sei piani sotto invece di due: ogni riapertura ritagga il bottone giusto
-// per lo stadio in cui il giocatore si trova (chiave_bob -> piante ->
-// contraddizione_finn), incrociato con zona_sicura/in_salvo. Guardie
-// esaustive e mutuamente esclusive, stesso stile del resto del progetto.
+
+// Guardie esaustive e mutuamente esclusive, stesso stile del resto.
 +user_message(comeva, _) : presentato & not smascherato & not chiave_chiesta & not in_salvo
     <-  vesna.via.speak("Ho gia' altro a cui pensare, sinceramente.[TOPIC:chiave_bob][TOPIC:zona_sicura]").
 
@@ -122,14 +106,12 @@
     <-  vesna.via.speak("...non ho altro da aggiungere.").
 
 // ------------------------------------------------------------
-//  PETTEGOLEZZO TRA NPC (terzo anello) - vedi docs/story.md, Atto 2.
-//
+//  PETTEGOLEZZO TRA NPC
 //  avvocato_in_giro gli arriva da chloe.asl con .send(finn, tell, ...)
 //  durante la telefonata che il giocatore le sente fare. Da quel momento
 //  Finn sa di essere cercato e ha avuto il tempo di prepararsi una versione.
-//
 //  Volutamente NON diventa inespugnabile: le battute cambiano e la
-//  contraddizione richiede un colpo in piu', ma la prova "prova_fisica"
+//  contraddizione richiede un colpo in più, ma la prova "prova_fisica"
 //  resta sempre raggiungibile. Un vicolo cieco creato da una meccanica che
 //  il giocatore non controlla del tutto sarebbe una punizione ingiusta.
 // ------------------------------------------------------------
@@ -155,20 +137,16 @@
 +user_message(piante, _) : piante_chieste & not smascherato
     <-  vesna.via.speak("Gliel'ho gia' detto, sono passato per le piante. Tutto qui.").
 
-// Se e' stato avvisato ha una risposta pronta e il primo affondo non basta:
-// serve insistere una seconda volta. Un solo colpo in piu', non un muro.
-// Il topic va ri-taggato: cliccare un bottone lo rimuove (vedi
-// rimuovi_bottone_topic in menu_dialog.gd), quindi senza il tag qui il
-// secondo affondo diventerebbe irraggiungibile e la prova irrecuperabile.
+// Se è stato avvisato ha una risposta pronta e il primo affondo non basta:
+// serve insistere una seconda volta. Un solo colpo in più.
 +user_message(contraddizione_finn, _) : piante_chieste & allertato & not primo_affondo & not smascherato
     <-  +primo_affondo;
         vesna.via.speak("Le date? Le ho ricontrollate proprio stamattina, guardi. Si sara' confuso lei, capita.[TOPIC:contraddizione_finn]").
 
 +user_message(contraddizione_finn, _) : piante_chieste & allertato & primo_affondo & not smascherato
     <-  +smascherato;
-        // [IO]: questa la dice il GIOCATORE, non Finn. Il tag la fa comparire
-        // di un colore diverso nel riquadro (vedi menu_dialog.gd), altrimenti
-        // arrivando dallo stesso canale sembrava una battuta dell'NPC.
+        // [IO]: questa la dice il GIOCATORE, non Finn. Il tag la fa comparire di un colore diverso nel riquadro, 
+        // altrimenti arrivando dallo stesso canale sembrava una battuta dell'NPC.
         vesna.via.speak("[IO]Ricontrollate stamattina, dice. Nessuno ricontrolla le date di sei mesi fa proprio la mattina in cui arriva un avvocato, Finn. Chi l'ha avvisata?");
         .wait(10000); // ~145 caratteri da leggere prima del crollo
         vesna.via.speak("...Va bene, basta. Avevo dei debiti, dovevo sistemarli in fretta. Ho tenuto una copia della chiave. Non pensavo finisse cosi'. Ho ancora... ho ancora dei log sul portatile, se le servono.");
@@ -176,7 +154,6 @@
 
 +user_message(contraddizione_finn, _) : piante_chieste & not allertato & not smascherato
     <-  +smascherato;
-        // [IO]: battuta del GIOCATORE, vedi nota nel ramo "allertato" sopra.
         vesna.via.speak("[IO]Senta... se e' passato di li' dopo il trasloco, come ha fatto ad avere ancora la chiave per innaffiare le piante durante? Le date non tornano, Finn.");
         .wait(10000); // ~150 caratteri da leggere prima del crollo
         vesna.via.speak("...Va bene, basta. Avevo dei debiti, dovevo sistemarli in fretta. Ho tenuto una copia della chiave. Non pensavo finisse cosi'. Ho ancora... ho ancora dei log sul portatile, se le servono.");

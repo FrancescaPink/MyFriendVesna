@@ -97,10 +97,9 @@ func _physics_process(delta: float) -> void:
 		rotation.y = atan2( -final_direction.z, final_direction.x )
 		
 		# ---> IL FIX DELLA GRAVITA' <---
-		var vecchia_y = velocity.y # 1. Salviamo la gravità prima del lerp
+		var vecchia_y = velocity.y # Salvo la gravità prima del lerp
 		velocity = velocity.lerp( final_direction * velocita_attuale(), ACCELERATION * delta )
-		velocity.y = vecchia_y     # 2. Rimettiamo la gravità al suo posto!
-		# -------------------------------
+		velocity.y = vecchia_y     # Rimetto la gravità al suo posto
 	move_and_slide()
 	
 func _on_area_body_entered( region_name, body ):
@@ -158,7 +157,7 @@ func manage( intention : Dictionary ) -> void:
 	elif type == 'dialogue':
 		if data.has("text"):
 			var risposta_di_bob = data["text"]
-			# Cerca la tua interfaccia visiva
+			# Cerca l'interfaccia visiva
 			var menu = get_tree().root.find_child("DialogInterface", true, false)
 			# L'interfaccia di dialogo è UNA SOLA, condivisa da tutti gli
 			# agenti: senza questo filtro qualunque battuta in arrivo ci
@@ -284,7 +283,7 @@ func play_run() -> void:
 	# gireranno molto più veloci dello spostamento reale (effetto "moonwalk").
 	# La rallento in proporzione, con un minimo per non farla sembrare al
 	# rallentatore. A SPEED = 10 il fattore è 1.0, quindi nulla cambia per gli
-	# agenti esistenti. Usa velocita_attuale() e non SPEED direttamente, così
+	# agenti esistenti. Uso velocita_attuale() e non SPEED direttamente, così
 	# l'animazione torna al passo normale insieme al movimento vero quando la
 	# destinazione è tra quelle in velocita_normale_per.
 	run_anim.speed_scale = clampf( velocita_attuale() / 10.0, 0.3, 1.0 )

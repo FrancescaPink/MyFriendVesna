@@ -162,8 +162,7 @@
 // Approfondimento sbloccato dopo la confessione: recupera il dettaglio delle
 // chiavi (perché Finn le aveva) senza appesantire la battuta principale,
 // che deve restare corta per stare nel riquadro senza sovrapporsi ai bottoni.
-// Piccolo accenno al passo successivo in coda (richiesta dell'utente: solo
-// un rimando diegetico nei dialoghi, niente bottoni o obiettivi nuovi).
+// Piccolo accenno al passo successivo in coda.
 +user_message(perche_chiavi, _)
     <-  vesna.via.speak("Gliele avevo date per innaffiare le piante durante il trasloco. Non pensavo sarebbe servito a nient'altro. Magari qualcuno qui in citta' lo conosce.").
 
@@ -246,7 +245,6 @@
 // topic_pendenti resta vuoto e menu_dialog.gd non ha modo di distinguere
 // "Bob ha appena detto qualcosa" da "nessun evento in sospeso", quindi la
 // prossima apertura del menu sovrascrive il messaggio col saluto generico
-// (bug segnalato dall'utente: "non vedo nessun messaggio per gli scatoloni").
 +scatolone_sistemato(_, _)
     <-  +scatoloni_completati;
         vesna.via.speak("Oh, grazie per avermi dato una mano con gli scatoloni! Non pensavo che ti saresti offerto...[TOPIC:scatoloni_grazie]");

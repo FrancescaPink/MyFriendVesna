@@ -1,12 +1,12 @@
 extends Control
 
 # ============================================================
-#  Menu iniziale di MyFriendVesna — "Il Caso Bob"
+#  Menu iniziale di MyFriendVesna
 #  Costruito interamente via codice per robustezza.
 #  Non dipende da, né modifica, nessuna scena/logica di gioco.
 # ============================================================
 
-const GAME_SCENE := "res://scenes/main.tscn"   # gioco completo (casa + città)
+const GAME_SCENE := "res://scenes/main.tscn"   # gioco completo
 
 const GAVEL_BG := preload("res://menu/gavel_background.gd")
 

@@ -3,11 +3,10 @@ extends CanvasLayer
 # ============================================================
 #  Log scorrevole della trattativa (Atto 3, fase 2).
 #
-#  Richiesta del professore in sede di controllo: durante la negoziazione
-#  automatica fra accusa e difesa il giocatore vedeva solo l'ULTIMA battuta,
-#  sovrascritta ogni volta (vedi giudice.asl, !narra) - impossibile rileggere
-#  un argomento se ci si distrae un attimo. Da qui in poi ogni battuta resta
-#  visibile, in un elenco che si può scorrere.
+#  Durante la negoziazione automatica fra accusa e difesa il giocatore vedeva 
+#  solo l'ULTIMA battuta, sovrascritta ogni volta (vedi giudice.asl, !narra) - 
+#  impossibile rileggere un argomento se ci si distrae un attimo. 
+#  Da qui in poi ogni battuta resta visibile, in un elenco che si può scorrere.
 #
 #  Si attiva quando menu_dialog.gd riceve il tag [TRATTATIVA] (messo da
 #  gnp_host.asl in testa alla prima battuta della fase 2) e resta attivo fino
@@ -110,7 +109,7 @@ func avvia() -> void:
 
 # Aggiunge una riga e scorre in fondo. Il colore distingue chi parla:
 # le frasi di accusa e difesa in dnm_patteggiamento.asl iniziano sempre
-# rispettivamente con "L'accusa" e "La difesa" (controllato sul file), quindi
+# rispettivamente con "L'accusa" e "La difesa", quindi
 # basta il prefisso senza bisogno di un tag a parte.
 #
 # Se il giocatore ha chiuso il pannello a trattativa ancora in corso, questa

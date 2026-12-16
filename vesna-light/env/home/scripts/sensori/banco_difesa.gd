@@ -5,9 +5,9 @@ extends Area3D
 #
 # Perché non parte all'ingresso: aprire il dialogo appena varcata la porta
 # lasciava il giocatore inchiodato sulla soglia senza avere ancora visto l'aula,
-# e non si capiva cosa stesse succedendo (segnalato dall'utente). Così invece
-# c'è un gesto esplicito — vai al tuo banco, apri il processo — che è anche più
-# fedele a quello che farebbe un avvocato.
+# e non si capiva cosa stesse succedendo. Così invece c'è un gesto esplicito 
+# — vai al tuo banco, apri il processo — che è anche più fedele a quello che 
+# farebbe un avvocato.
 #
 # Diverso da sensor_dialogue.gd: quello sta addosso a un NPC e apre una
 # conversazione con lui; questo sta in un LUOGO e apre un procedimento. Per

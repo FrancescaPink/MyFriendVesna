@@ -1,8 +1,6 @@
 extends Area3D
 
-# Sensore di presenza reciproca tra NPC (Atto 2, vedi docs/story.md — la
-# meccanica di "presenza" richiesta esplicitamente dal professore: Alex non
-# rivela certe cose se il Sig. Jefferson è nelle vicinanze).
+# Sensore di presenza reciproca tra NPC.
 #
 # Diverso da sensor_dialogue.gd: quello rileva il GIOCATORE e apre il menu di
 # dialogo; questo rileva ALTRI AGENTI (non il giocatore) e avvisa la PROPRIA

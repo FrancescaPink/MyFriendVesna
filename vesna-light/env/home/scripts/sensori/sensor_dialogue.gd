@@ -8,10 +8,10 @@ func _ready() -> void:
 	$Label3D2.visible = false
 
 func _on_body_entered(body: Node3D) -> void:
-	 # FILTRO: Assicuriamoci che il nome contenga "FirstPersonCharacter"
+	 # FILTRO: Mi assicuro che il nome contenga "FirstPersonCharacter"
 	if "FirstPersonCharacter" in body.name:
 		print("Player entrato!")
-		# 1. Assicurati che il nome del nodo Label sia corretto
+		# Mi assicuro che il nome del nodo Label sia corretto
 		var label = get_node_or_null("Label3D2")
 		if label:
 			label.visible = true
@@ -49,7 +49,7 @@ func _process(delta: float) -> void:
 	# sensori nello stesso fotogramma: il secondo cambia interlocutore e
 	# azzera i bottoni appena creati dal primo, e siccome il menu è già
 	# visibile _on_menu_aperto() non riparte — il riquadro resta senza nessun
-	# bottone tranne quello di chiusura (bug segnalato dall'utente).
+	# bottone tranne quello di chiusura.
 	if not _sono_il_piu_vicino_al_giocatore():
 		return
 

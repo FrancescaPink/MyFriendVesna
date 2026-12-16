@@ -14,8 +14,8 @@
 //      accetta    -> (accettazione, implicita nel loro close)
 //      rinuncia   -> fold
 //
-//  Questo file NON parla mai con Godot ne' narra alcunche': i partecipanti
-//  si limitano a proporre, accettare o ritirarsi, ed e' l'ARBITRO a
+//  Questo file NON parla mai con Godot nè narra alcunchè: i partecipanti
+//  si limitano a proporre, accettare o ritirarsi, ed è l'ARBITRO a
 //  raccontare in aula quello che succede (vedi gnp_host.asl -> !narra).
 //  Concentrare la voce in un solo agente ha un vantaggio pratico: il
 //  riquadro di dialogo di Godot accetta le battute di un interlocutore per
@@ -40,7 +40,7 @@ alpha( T, A ) :-
     ( ( T >= TM & A = 1 ) | ( T < TM & A = K + (1 - K) * ((T / TM) ** (1 / B)) ) ).
 
 //  L'accusa scende dal massimo verso la propria riserva, la difesa sale dal
-//  minimo verso la propria. E' la stessa formula del paper applicata alle due
+//  minimo verso la propria. È la stessa formula del paper applicata alle due
 //  direzioni opposte di una contrattazione bilaterale.
 mia_offerta( T, X ) :-
     verso( scende ) & riserva( R ) & esito_max( Max ) & alpha( T, A ) &
@@ -50,8 +50,8 @@ mia_offerta( T, X ) :-
     verso( sale ) & riserva( R ) & esito_min( Min ) & alpha( T, A ) &
     X = math.round( Min + A * (R - Min) ).
 
-// ---- Utilita' (le scoring function di Faratin) ------------------------
-//  Normalizzate in [0,1] come nel paper. Per l'accusa vale di piu' un esito
+// ---- Utilità (le scoring function di Faratin) ------------------------
+//  Normalizzate in [0,1] come nel paper. Per l'accusa vale di più un esito
 //  severo, per la difesa uno mite.
 utilita( X, U ) :- verso( scende ) & esito_max( Max ) & U = X / Max.
 utilita( X, U ) :- verso( sale )   & esito_max( Max ) & U = 1 - X / Max.
@@ -70,18 +70,17 @@ accetto( XAvv, T ) :-
 //  IMPORTANTE - determinismo. Prima si SVUOTA la posta (offerta avversaria e
 //  argomenti ricevuti), poi si decide. Nella versione precedente questi
 //  arrivi erano gestiti da piani reattivi separati, e siccome in Jason ogni
-//  agente e' un thread a se', capitava che l'offerta venisse calcolata PRIMA
+//  agente è un thread a sè, capitava che l'offerta venisse calcolata PRIMA
 //  che l'argomento appena ricevuto avesse abbassato il valore di riserva: lo
 //  stesso scenario, rieseguito, chiudeva a volte a 3 e a volte a 4. Dentro
 //  una fascia narrativa non si notava, ma a cavallo fra due fasce avrebbe
-//  cambiato il finale a parita' di partita giocata. Svuotando la posta
-//  all'inizio del turno l'ordine e' garantito.
+//  cambiato il finale a parità di partita giocata. Svuotando la posta
+//  all'inizio del turno l'ordine è garantito.
 +!tua_mossa( T )
     <-  !incassa_posta;
         !decidi_mossa( T ).
 
-//  Tre piani con guardie mutuamente esclusive ed esaustive, come in tutto il
-//  resto del progetto.
+//  Tre piani con guardie mutuamente esclusive ed esaustive, come in tutto il resto del progetto.
 
 // (1) L'avversario ha gia' offerto qualcosa che mi va bene: accetto.
 +!decidi_mossa( T )
@@ -103,7 +102,7 @@ accetto( XAvv, T ) :-
 
 // ---- Scelta dell'argomento (Rahwan) -----------------------------------
 //  Spendo una prova alla volta, e ognuna una volta sola: altrimenti basterebbe
-//  ripetere la stessa all'infinito. Se non ne ho piu', propongo senza motivare.
+//  ripetere la stessa all'infinito. Se non ne ho più, propongo senza motivare.
 +!scegli_argomento( Mot )
     :   argomento_disponibile( P )
     <-  -argomento_disponibile( P );
@@ -114,7 +113,7 @@ accetto( XAvv, T ) :-
 
 // ---- Svuotamento della posta ------------------------------------------
 //  Consuma tutto quello che l'arbitro ha inviato dall'ultimo turno. Le
-//  credenze ricevute vanno rimosse: in Jason aggiungere una credenza gia'
+//  credenze ricevute vanno rimosse: in Jason aggiungere una credenza già
 //  presente non genera evento, e inoltre si accumulerebbero, facendo leggere
 //  alle guardie un valore vecchio invece dell'ultimo.
 //
@@ -122,8 +121,7 @@ accetto( XAvv, T ) :-
 //  "-credenza(X)" sottintende [source(self)] e quindi NON tocca una credenza
 //  arrivata per messaggio, che porta [source(giudice)]. Senza quell'aggiunta
 //  la credenza resta, la guardia continua a essere vera e questi cicli non
-//  terminano piu'. (Nella versione precedente, reattiva, lo stesso errore era
-//  innocuo: il piano scattava una volta sola per ogni credenza aggiunta.)
+//  terminano più.
 +!incassa_posta
     <-  !incassa_argomenti;
         !incassa_offerta.
@@ -146,11 +144,11 @@ accetto( XAvv, T ) :-
 +!incassa_offerta.
 
 // ---- Effetto di un argomento (il cuore di Rahwan) ---------------------
-//  Un argomento altrui SPOSTA il mio valore di riserva: e' la tesi di Rahwan
+//  Un argomento altrui SPOSTA il mio valore di riserva: è la tesi di Rahwan
 //  resa eseguibile - gli argomenti non sono decorazione, modificano lo stato
 //  interno di chi li riceve, e quindi l'esito della trattativa.
-//  Chi concede scendendo (l'accusa) viene spinto piu' in basso; chi concede
-//  salendo (la difesa) viene spinto piu' in alto. Ogni prova conta una volta.
+//  Chi concede scendendo (l'accusa) viene spinto più in basso; chi concede
+//  salendo (la difesa) viene spinto più in alto. Ogni prova conta una volta.
 +!valuta_argomento( P )
     :   P \== nessuna & not argomento_subito( P ) & peso_argomento( P, W ) &
         verso( scende ) & riserva( R ) & esito_min( Min )

@@ -28,8 +28,7 @@ var modo_processo : bool = false
 # FASE 2 dell'Atto 3 (la trattativa vera e propria). Da quando arriva
 # [TRATTATIVA] a quando arriva [FINE:tono], ogni battuta del giudice va nel
 # log scorrevole di NegotiationChat invece che in questo riquadro: bottoni e
-# topic non servono piu', la negoziazione e' automatica, ed era proprio
-# questo lo scambio che il prof. in sede di controllo voleva poter rileggere.
+# topic non servono piu', la negoziazione e' automatica.
 # Il riquadro resta chiuso per tutta la durata: lo riapre solo Godot con la
 # schermata finale di EndScreen.
 const TAG_INIZIO_TRATTATIVA := "[TRATTATIVA]"
@@ -117,8 +116,7 @@ func _ready() -> void:
 	# 2. Collego il sensore di apertura menu
 	self.visibility_changed.connect(_on_menu_aperto)
 
-	# 3. Memorizzo il colore normale del testo, per poterci tornare dopo una
-	#    battuta del giocatore
+	# 3. Memorizzo il colore normale del testo, per poterci tornare dopo una battuta del giocatore
 	_colore_npc = $Panel/BobText.get_theme_color("default_color")
 
 # Colora il riquadro a seconda di chi sta parlando. La battuta del giocatore è
@@ -294,7 +292,7 @@ func _on_bottone_dinamico_pressed(topic_id: String) -> void:
 		var pacchetto : Dictionary = {"sender": "body", "receiver": "vesna", "type": "signal"}
 		pacchetto["data"] = {"type": "user_message", "status": topic_id, "reason": "clicked"}
 		
-		# Invia tramite il WebSocket del personaggio che abbiamo trovato!
+		# Invia tramite il WebSocket del personaggio che abbiamo trovato
 		if agent_node.ws.get_ready_state() == WebSocketPeer.STATE_OPEN:
 			agent_node.ws.send_text(JSON.stringify(pacchetto))
 	else:
@@ -445,7 +443,7 @@ func _process(_delta: float) -> void:
 			
 			# Debug
 			print(">>> MAGIA DEL TAG! Trovato ID: '", topic_id, "'")
-			# NSalvo il topic nella memoria se non c'è già
+			# Salvo il topic nella memoria se non c'è già
 			if not topic_id in topic_pendenti:
 				topic_pendenti.append(topic_id)
 			# Creo il bottone
@@ -465,7 +463,7 @@ func _on_btn_esci_pressed() -> void:
 	self.visible = false 
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	get_tree().paused = false
-	# Svuotiamo la memoria della porta, così se ci torni riparte da zero
+	# Svuoto la memoria della porta, così se ci torno riparte da zero
 	topic_pendenti.clear()
 	pulisci_bottoni()
 	# Resetta la scritta per la volta successiva

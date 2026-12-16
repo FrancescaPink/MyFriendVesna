@@ -120,7 +120,7 @@ func _make_button(text: String, callback: Callable) -> Button:
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("ui_cancel"):
 		return
-	# non interferire con il menu principale (gestisce Esc per il suo pannello Storia)
+	# non interferire con il menu principale (gestisce Esc per il suo pannello Storia))
 	var cur := get_tree().current_scene
 	if cur != null and cur.scene_file_path == MAIN_MENU_SCENE:
 		return

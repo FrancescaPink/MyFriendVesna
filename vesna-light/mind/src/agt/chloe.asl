@@ -3,12 +3,12 @@
 // ============================================================
 //  ATTO 2 - LA CITTA': Chloe, barista del quartiere.
 //  Amica di Bob, gestisce il bar dove il Sig. Jefferson va in pausa (vedi
-//  jefferson.asl). Hub di pettegolezzi: sa dei debiti di Finn perche' lui
+//  jefferson.asl). Hub di pettegolezzi: sa dei debiti di Finn perchè lui
 //  viene spesso al bar a lamentarsene (vedi docs/story.md, Atto 2, "Prove
 //  raccolte" #4 - movente di Finn).
 //
 //  Sketch semplice come sullivan.asl: nessuna meccanica di fiducia. Il canale
-//  prove Godot->Jason (inventario.gd -> prova_raccolta(Id,_)) e' stato
+//  prove Godot->Jason (inventario.gd -> prova_raccolta(Id,_)) è stato
 //  costruito per la prova #5 del Sig. Jefferson (vedi jefferson.asl) e Chloe
 //  lo riusa per reagire alla targa FN-7 del Sig. Sullivan (vedi sotto,
 //  targa_nota) e per il pettegolezzo in arrivo dal Sig. Jefferson
@@ -26,16 +26,16 @@
 //
 //  avvocato_in_giro le arriva da jefferson.asl con .send(chloe, tell, ...)
 //  quando lui va in pausa al bar e la incontra. Jason lo annota da solo con
-//  source(jefferson): lei non sa solo COSA, sa DA CHI l'ha saputo, ed e'
+//  source(jefferson): lei non sa solo COSA, sa DA CHI l'ha saputo, ed è
 //  proprio quello che le fa venire voglia di richiamare Finn.
 //
 //  Questo piano viene PRIMA degli altri +user_message(comeva, _) apposta:
 //  in Jason vince il primo piano applicabile in ordine di file, quindi
-//  finche' la telefonata non e' stata fatta e' questo a rispondere.
-//  Il giocatore la trova gia' al telefono e ne sente solo la meta': e'
-//  cosi' che la meccanica diventa udibile invece di restare idraulica
-//  invisibile. Ed e' anche il modo in cui la voce raggiunge Finn senza
-//  dover far attraversare la citta' a nessuno (lui sta dall'altra parte
+//  finchè la telefonata non è stata fatta è questo a rispondere.
+//  Il giocatore la trova già al telefono e ne sente solo la metà: è
+//  così che la meccanica diventa udibile invece di restare del tutto
+//  invisibile. Ed è anche il modo in cui la voce raggiunge Finn senza
+//  dover far attraversare la città a nessuno (lui sta dall'altra parte
 //  della mappa e non incontra mai nessuno).
 // ------------------------------------------------------------
 +user_message(comeva, _) : avvocato_in_giro & not telefonata_fatta
@@ -48,8 +48,8 @@
         +presentato;
         vesna.via.speak("Scusa! Era Finn. Dicevi?[TOPIC:finn_al_bar][TOPIC:telefonata_finn]").
 
-// La telefonata resta commentabile anche riaprendo il dialogo, cosi' non la
-// perdi se l'hai chiusa per sbaglio (stesso schema di casa_nuova in bob.asl).
+// La telefonata resta commentabile anche riaprendo il dialogo, così non si
+// perde se è stata chiusa per sbaglio (stesso schema di casa_nuova in bob.asl).
 +user_message(telefonata_finn, _) : not telefonata_commentata
     <-  +telefonata_commentata;
         vesna.via.speak("Finn? Mi ha chiamato lui, e' da giorni che e' agitato. Gli ho solo detto quello che si dice in giro, non pensavo fosse un problema... l'ho fatta grossa?").
@@ -77,15 +77,15 @@
     <-  vesna.via.speak("Se ti serve altro, sono sempre qui.[TOPIC:finn_al_bar][TOPIC:telefonata_finn]").
 
 // ------------------------------------------------------------
-//  LA TARGA DEL SIG. SULLIVAN (FN-7) - Chloe reagisce a cio' che le porti tu.
+//  LA TARGA DEL SIG. SULLIVAN (FN-7) - Chloe reagisce a ciò che le porta il giocatore.
 //
 //  targa_nota le arriva dall'inventario quando il giocatore ottiene la
 //  testimonianza del Sig. Sullivan: prova_raccolta(sullivan, ottenuta), stesso
 //  canale usato dal Sig. Jefferson per contare le prove.
 //
-//  Il bottone della targa e' agganciato al topic su Finn e non al saluto
-//  apposta: cosi' salta fuori proprio mentre si sta gia' parlando di lui, ed
-//  evita di moltiplicare le combinazioni di guardie sul saluto (che ne ha gia'
+//  Il bottone della targa è agganciato al topic su Finn e non al saluto
+//  apposta: così salta fuori proprio mentre si sta già parlando di lui, ed
+//  evita di moltiplicare le combinazioni di guardie sul saluto (che ne ha già
 //  quattro fra pettegolezzo_dato e telefonata_fatta).
 // ------------------------------------------------------------
 +prova_raccolta(sullivan, _) : not targa_nota

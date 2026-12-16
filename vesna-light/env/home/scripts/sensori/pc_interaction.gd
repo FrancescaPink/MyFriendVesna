@@ -7,15 +7,14 @@ var pc_violato = false
 func _ready():
 	$PCSensor/UI_PC/Label.visible = false
 
-# Questa funzione scatta da sola quando entri nel cubo grande dell'Area3D
+# Questa funzione scatta da sola quando entro nel cubo grande dell'Area3D
 func _on_area_3d_body_entered(body):
 	if body.name == "FirstPersonCharacter": 
 		giocatore_vicino = true
 		print("Giocatore vicino al PC: premere R per interagire")
-		# Se hai un'interfaccia a schermo, puoi accenderla qui
 		$PCSensor/UI_PC/Label.visible = true
 		
-# Questa funzione scatta quando ti allontani
+# Questa funzione scatta quando mi allontano
 func _on_area_3d_body_exited(body):
 	if body.name == "FirstPersonCharacter":
 		giocatore_vicino = false
@@ -23,7 +22,7 @@ func _on_area_3d_body_exited(body):
 
 # Questo ascolta costantemente la tastiera
 func _process(delta):
-	# Se sei vicino e premi il tasto "R" (o l'azione che hai mappato)
+	# Se sei vicino e premi il tasto "R"
 	if giocatore_vicino and Input.is_action_just_pressed("turn_on"):
 		interact()
 
@@ -57,7 +56,7 @@ func interact():
 			}
 			bob.ws.send_text(JSON.stringify(log_data))
 
-			# Bob ti rimprovera SUBITO, non solo se poi vai tu a parlargli:
+			# Bob rimprovera SUBITO, non solo se poi si va a parlargli:
 			# il dialogo si apre di scatto con un solo modo per rispondere.
 			var menu = get_tree().root.find_child("DialogInterface", true, false)
 			if menu != null:

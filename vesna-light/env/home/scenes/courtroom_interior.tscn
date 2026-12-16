@@ -4,10 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bpew8n3tq5vd6" path="res://assets/courtroom-kit/court_bench.tscn" id="2_bench"]
 [ext_resource type="PackedScene" uid="uid://ctbl6akfa2mnr" path="res://assets/courtroom-kit/court_table.tscn" id="3_table"]
 [ext_resource type="PackedScene" uid="uid://b5v6bgs5bh3e2" path="res://scenes/bob.tscn" id="90_agente"]
-[ext_resource type="Script" uid="uid://ls241mgkpr1h" path="res://scripts/sensori/sensor_dialogue.gd" id="91_sensore"]
 [ext_resource type="Script" uid="uid://d25bv1vudnn75" path="res://scripts/sensori/banco_difesa.gd" id="99_bancodif"]
-[ext_resource type="Texture2D" path="res://assets/character-skins/judge.png" id="skin_giudice"]
-[ext_resource type="Texture2D" path="res://assets/character-skins/lawyer.png" id="skin_procuratore"]
 
 [sub_resource type="Gradient" id="grad_wood_floor"]
 offsets = PackedFloat32Array(0, 0.4, 0.7, 1)
@@ -492,14 +489,6 @@ ambient_light_color = Color(0.55, 0.46, 0.36, 1)
 ambient_light_energy = 0.55
 tonemap_mode = 2
 glow_enabled = true
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_dialogo_aula"]
-radius = 1.6
-
-[sub_resource type="StandardMaterial3D" id="mat_giudice"]
-albedo_texture = ExtResource("skin_giudice")
-[sub_resource type="StandardMaterial3D" id="mat_procuratore"]
-albedo_texture = ExtResource("skin_procuratore")
 
 [node name="CourtroomInterior" type="Node3D" unique_id=166005212]
 
@@ -1461,9 +1450,3 @@ PORT = 9088
 
 [connection signal="body_entered" from="ZonaBancoDifesa" to="ZonaBancoDifesa" method="_on_body_entered"]
 [connection signal="body_exited" from="ZonaBancoDifesa" to="ZonaBancoDifesa" method="_on_body_exited"]
-
-[node name="characterMedium" parent="Giudice/Body/Root/Skeleton3D" index="0"]
-surface_material_override/0 = SubResource("mat_giudice")
-
-[node name="characterMedium" parent="Procuratore/Body/Root/Skeleton3D" index="0"]
-surface_material_override/0 = SubResource("mat_procuratore")

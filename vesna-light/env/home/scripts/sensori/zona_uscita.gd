@@ -23,7 +23,7 @@ func _on_body_entered(body: Node3D) -> void:
 				menu.topic_pendenti.append("uscita_casa")
 			# La domanda vera ("Sei sicuro...?") viene mostrata da _on_menu_aperto()
 			# in menu_dialog.gd, che riconosce "uscita_casa" tra i topic pendenti.
-			# 2. NOVITÀ: Rende il menu visibile forzatamente!
+			# 2. NOVITÀ: Rende il menu visibile forzatamente
 			menu.visible = true
 			# 3. NOVITÀ: Libera il cursore del mouse così puoi cliccare il bottone
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

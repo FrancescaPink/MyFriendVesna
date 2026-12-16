@@ -1,10 +1,7 @@
 extends CanvasLayer
 
 # ============================================================
-#  Schermata di fine partita (Atto 3). Richiesta del professore in sede di
-#  controllo: prima non c'era alcun segnale esplicito che il gioco fosse
-#  finito, solo il tono di una battuta del giudice ("la seduta e' tolta") -
-#  bisognava dedurre da soli se era andata bene o male.
+#  Schermata di fine partita (Atto 3). 
 #
 #  Il tono (vittoria / parziale / sconfitta) arriva da giudice.asl con un tag
 #  [FINE:tono], scelto in base alla FASCIA dell'esito numerico (vedi il
